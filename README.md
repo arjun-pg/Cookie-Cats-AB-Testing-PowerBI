@@ -94,7 +94,48 @@ IF(
     "Retained (Day 7 True)",
     "Churned (Day 7 False)"
 )
+```
 
+---
+
+## Dashboard Previews
+
+### Page 1: Overview
+![Overview Page](images/page1_overview.png)
+* Executive KPI cards (`Total Players: 90,188`, `Day 1 Retention: 44.52%`, `Day 7 Retention: 18.61%`, `Avg Game Rounds: 51.32`), `Retention Rate by Version (Day 1 vs. Day 7)` clustered column chart, `Total Players by Version` donut chart, and recommendation banner.
+
+### Page 2: Deep Dive
+![Deep Dive Page](images/page2_deep_dive.png)
+* Statistical lift cards (`+0.82%` Day-7 Retention Lift — `STATISTICALLY SIGNIFICANT`, `+0.59%` Day-1 Retention Lift — `NOT SIGNIFICANT`, `1 Outlier Removed` — `DATA CLEANED`), `Retention Summary by Version` table, `Total Players by Game Rounds Bucket` column chart, and `Day-7 Retention Share by Game Rounds Bucket` 100% stacked bar chart.
+
+---
+
+## Repository Structure
+
+```text
+Cookie-Cats-AB-Testing-PowerBI/
+├── data/
+│   ├── cookie_cats_raw.csv
+│   └── cookie_cats_cleaned.csv
+├── sql/
+│   └── cookie_cats_analysis.sql
+├── python/
+│   └── Cookie_Cats_AB_Testing.ipynb
+├── powerbi/
+│   ├── Cookie_Cats_AB_Testing.pbix
+│   └── Cookie_Cats_Dashboard.pdf
+├── images/
+│   ├── page1_overview.png
+│   └── page2_deep_dive.png
+└── README.md
+```
+
+---
+
+## How to Run
+1. Clone the repository.
+2. Open `python/Cookie_Cats_AB_Testing.ipynb` in Google Colab or Jupyter Notebook to reproduce data cleaning and z-tests.
+3. Open `powerbi/Cookie_Cats_AB_Testing.pbix` in Power BI Desktop, point the source to `data/cookie_cats_cleaned.csv`, and click **Refresh**.
 Version Label =
 IF(
     cookie_cats_cleaned[version] = "gate_30",
